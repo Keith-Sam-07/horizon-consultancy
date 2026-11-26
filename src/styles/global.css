@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Horizon · CT — global foundations
+   Desktop sizes are expressed in rem; the root font-size scales with the
+   viewport (16px @ 1440px) so the composition keeps the reference proportions.
+   ========================================================================== */
+
+:root {
+  /* palette */
+  --ivory: #e9e0d2;
+  --ivory-warm: #eee4d6;
+  --parchment: #f1e8da;
+  --parchment-deep: #e8dccb;
+  --sandstone: #b9a58b;
+  --sand-light: #d9c9b2;
+  --olive-muted: #77745e;
+  --olive-soft: #5c5b47;
+  --olive-deep: #353629;
+  --olive-section: #3a3b2c;
+  --charcoal: #29271f;
+  --brown-soft: #8a7157;
+  --ink: #2c2a22;
+  --ink-soft: #4a473c;
+  --line: rgba(53, 54, 41, 0.22);
+
+  /* type */
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
+
+  /* layout */
+  --pad-l: clamp(2.5rem, 5vw, 4.75rem);
+  --pad-r: clamp(2.5rem, 5vw, 4.75rem);
+  --max: 86rem;
+
+  --ease-organic: cubic-bezier(0.65, 0.05, 0.25, 1);
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* paper grain + plaster blotches (pure SVG noise, no image requests) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --plaster: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .012' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .37 0 0 0 0 .26 0 0 0 .5 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.75rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--ivory-warm);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body.menu-open,
+body.dialog-open {
+  overflow: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brown-soft);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--sand-light);
+  color: var(--charcoal);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-left: var(--pad-l);
+  padding-right: var(--pad-r);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  background: var(--olive-deep);
+  color: var(--parchment);
+  border-radius: 6px;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Handmade paper texture — applied to any section with .texture
+   -------------------------------------------------------------------------- */
+.texture {
+  position: relative;
+  isolation: isolate;
+}
+.texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--grain), var(--plaster);
+  background-repeat: repeat, no-repeat;
+  background-size: 260px 260px, 100% 100%;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.95rem;
+  height: 2.9rem;
+  padding: 0 1.75rem 0 2.1rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+.btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  transition: transform 0.35s var(--ease-out);
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn--dark {
+  background: var(--olive-deep);
+  color: var(--parchment);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 6px 14px -10px rgba(41, 39, 31, 0.6);
+}
+.btn--dark:hover {
+  background: var(--charcoal);
+  box-shadow: 0 10px 20px -12px rgba(41, 39, 31, 0.7);
+}
+
+.btn--outline {
+  border: 1px solid rgba(53, 54, 41, 0.4);
+  color: var(--olive-deep);
+  background: transparent;
+  padding: 0 1.45rem;
+}
+.btn--outline:hover {
+  background: rgba(53, 54, 41, 0.06);
+  border-color: var(--olive-deep);
+}
+
+.btn--sm {
+  height: 2.65rem;
+  padding: 0 2.2rem;
+  font-size: 0.92rem;
+}
+
+.btn--lg {
+  height: 2.9rem;
+  padding: 0 1.8rem 0 2.15rem;
+  min-width: 18.6rem;
+  justify-content: space-between;
+}
+
+.btn--olive {
+  height: 2.75rem;
+  padding: 0 1.75rem 0 2.05rem;
+  background: var(--olive-soft);
+  color: var(--parchment);
+  border: 1px solid rgba(241, 232, 218, 0.12);
+}
+.btn--olive:hover {
+  background: #6b6a53;
+}
+
+.btn--light {
+  background: var(--parchment);
+  color: var(--olive-deep);
+}
+.btn--light:hover {
+  background: #fff8ec;
+}

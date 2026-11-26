@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+.h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 2.3vw, 2.55rem);
+  line-height: 1.14;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.line {
+  display: block;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1;
+}
+.section-label--line::after {
+  content: '';
+  display: block;
+  width: 3.4rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.body-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.handwritten {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* text link with arrow */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.arrow-link__text {
+  position: relative;
+  padding-bottom: 0.2rem;
+}
+.arrow-link__text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+}
+.arrow-link:hover .arrow-link__text::after {
+  transform: scaleX(0.35);
+}
+.arrow-link__icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  transition: transform 0.35s var(--ease-out);
+}
+.arrow-link:hover .arrow-link__icon {
+  transform: translateX(4px);
+}
+
+.arrow-link--light {
+  color: var(--parchment);
+}
+.arrow-link--small {
+  font-size: 0.8rem;
+}

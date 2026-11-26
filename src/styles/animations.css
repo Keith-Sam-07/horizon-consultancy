@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Gradient-wipe reveals
+   A soft gradient veil (in the colour of the surrounding surface) slides
+   off the image, so photographs emerge organically rather than "pop" in.
+   ========================================================================== */
+
+.wipe {
+  /* positioning is set by each component (relative or absolute) */
+  overflow: hidden;
+  --wipe-color: var(--ivory-warm);
+  --wipe-duration: 1.3s;
+  --wipe-delay: 0s;
+}
+.wipe::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 160%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--wipe-color) 0%, transparent) 0%,
+    color-mix(in srgb, var(--wipe-color) 55%, transparent) 20%,
+    var(--wipe-color) 37.5%,
+    var(--wipe-color) 100%
+  );
+  transform: translateX(0);
+  transition: transform var(--wipe-duration) var(--ease-organic) var(--wipe-delay);
+  will-change: transform;
+}
+.wipe img {
+  transform: scale(1.06);
+  transition: transform 1.8s var(--ease-out) var(--wipe-delay);
+}
+
+.is-revealed .wipe::after {
+  transform: translateX(100%);
+}
+.is-revealed .wipe img {
+  transform: scale(1);
+}
+
+/* hero: slightly slower, starts after first paint */
+.wipe--hero {
+  --wipe-duration: 1.4s;
+  --wipe-delay: 0.15s;
+}
+.wipe--hero img {
+  transition-duration: 2.4s;
+}
+
+/* about: subtle */
+.wipe--soft {
+  --wipe-duration: 1.25s;
+}
+
+/* talk cards: staggered left-to-right */
+.talk-card .wipe--card {
+  --wipe-duration: 1.1s;
+  --wipe-delay: var(--delay, 0ms);
+}
+.talk-card__media img {
+  transition: transform 1.6s var(--ease-out) var(--wipe-delay);
+}
+.is-revealed .talk-card:hover .talk-card__media img {
+  transform: scale(1.04);
+  transition-delay: 0s;
+  transition-duration: 0.8s;
+}
+
+/* team portraits: soft fade / lift / un-blur */
+.soft-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(6px);
+  transition: opacity 1.2s var(--ease-out) var(--delay, 0ms), transform 1.2s var(--ease-out) var(--delay, 0ms),
+    filter 1.2s var(--ease-out) var(--delay, 0ms);
+}
+.is-revealed .soft-reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes member-content-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes stage-drift {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scroll-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: show everything immediately
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wipe::after {
+    display: none;
+  }
+  .wipe img,
+  .soft-reveal {
+    opacity: 1;
+    transform: none !important;
+    filter: none;
+    transition: none !important;
+  }
+  .trusted__track {
+    animation: none !important;
+    width: 100%;
+    justify-content: center;
+  }
+  .trusted__list[aria-hidden='true'] {
+    display: none;
+  }
+  .trusted__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+    gap: 1.5rem 2.5rem;
+  }
+  .about-hero__fallback-img {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
