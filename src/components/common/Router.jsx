@@ -1,6 +1,23 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RouterContext, normalizePath, useRouter } from '../../hooks/useRouter';
 
+const baseUrl = import.meta.env.BASE_URL;
+
+function getRoutePath(pathname) {
+  if (baseUrl === '/') return normalizePath(pathname);
+
+  const basePath = normalizePath(baseUrl);
+  if (pathname === basePath || pathname === `${basePath}/`) return '/';
+  if (pathname.startsWith(`${basePath}/`)) {
+    return normalizePath(pathname.slice(basePath.length));
+  }
+  return normalizePath(pathname);
+}
+
+function getPublicPath(pathname) {
+  return baseUrl === '/' ? pathname : `${baseUrl}${pathname.slice(1)}`;
+}
+
 function parseDestination(to, currentPathname) {
   if (!to) return { pathname: '/', hash: '' };
   if (to.startsWith('#')) {
@@ -17,7 +34,7 @@ function parseDestination(to, currentPathname) {
 
 export function RouterProvider({ children }) {
   const [locationState, setLocationState] = useState(() => ({
-    pathname: typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/',
+    pathname: typeof window !== 'undefined' ? getRoutePath(window.location.pathname) : '/',
     hash: typeof window !== 'undefined' ? window.location.hash : '',
     navTick: 0,
   }));
@@ -26,7 +43,7 @@ export function RouterProvider({ children }) {
   useEffect(() => {
     const onPopState = () => {
       setLocationState((prev) => ({
-        pathname: normalizePath(window.location.pathname),
+        pathname: getRoutePath(window.location.pathname),
         hash: window.location.hash,
         navTick: prev.navTick + 1,
       }));
@@ -36,10 +53,10 @@ export function RouterProvider({ children }) {
   }, []);
 
   const navigate = useCallback((to) => {
-    const currentPath = normalizePath(window.location.pathname);
+    const currentPath = getRoutePath(window.location.pathname);
     const { pathname, hash } = parseDestination(to, currentPath);
-    const nextUrl = `${pathname}${hash}`;
-    const currentUrl = `${currentPath}${window.location.hash}`;
+    const nextUrl = `${getPublicPath(pathname)}${hash}`;
+    const currentUrl = `${window.location.pathname}${window.location.hash}`;
 
     if (nextUrl !== currentUrl) {
       window.history.pushState(null, '', nextUrl);
@@ -120,7 +137,18 @@ export function Link({ href = '/', onClick, target, children, ...rest }) {
   };
 
   return (
-    <a href={href} target={target} onClick={handleClick} {...rest}>
+    <a
+      href={
+        !isInternal || baseUrl === '/'
+          ? href
+          : href.startsWith('#')
+            ? `${window.location.pathname}${href}`
+            : getPublicPath(href)
+      }
+      target={target}
+      onClick={handleClick}
+      {...rest}
+    >
       {children}
     </a>
   );

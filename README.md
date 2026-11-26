@@ -10,6 +10,13 @@ npm run dev      # http://localhost:5173
 npm run build    # production build in /dist
 ```
 
+## Deploy to GitHub Pages
+
+Push this project to the `main` or `master` branch. In the repository, open
+**Settings → Pages** and set the build and deployment source to **GitHub Actions**.
+The workflow builds the Vite app using the repository's Pages URL, then deploys
+the generated site. Direct navigation to app pages is also supported.
+
 ## Where to edit
 
 | What | File |
